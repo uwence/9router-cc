@@ -47,14 +47,14 @@
 
 | Method | Path | RequestKind | Upstream | 说明 |
 |--------|------|-------------|----------|------|
-| POST | `/claudecode/v1/messages` | `message_create` | ✅ | 正常对话 |
-| POST | `/claudecode/v1/messages` | `prefix` (max_tokens=1) | ❌ | 命令前缀补全 |
-| POST | `/claudecode/v1/messages` | `quota` (max_tokens=0) | ❌ | 限额检查 |
-| POST | `/claudecode/v1/messages` | `suggestion` | ❌ | 代码建议 |
-| POST | `/claudecode/v1/messages` | `filepath` | ❌ | 文件路径检测 |
-| POST | `/claudecode/v1/messages/count_tokens` | `count_tokens` | ❌ | 本地 token 估算 |
-| POST | `/claudecode/v1/warmup` | `warmup` | ❌ | 连接预热 |
-| GET | `/claudecode/v1/models` | `models` | ❌ | 模型列表 |
+| POST | `/claudecode/v1/messages` | `message_create` | ✅ | 正常对话，走 upstream |
+| POST | `/claudecode/v1/messages` | `prefix` (max_tokens=1) | ❌ | 命令前缀补全，本地处理 |
+| POST | `/claudecode/v1/messages` | `quota` (max_tokens=0) | ❌ | 限额检查，本地处理 |
+| POST | `/claudecode/v1/messages` | `suggestion` | ❌ | 代码建议，本地处理 |
+| POST | `/claudecode/v1/messages` | `filepath` | ❌ | 文件路径检测，本地处理 |
+| POST | `/claudecode/v1/messages/count_tokens` | `count_tokens` | ❌ | 本地 token 估算，已实现 |
+| POST | `/claudecode/v1/warmup` | `warmup` | ❌ | 连接预热，本地处理 |
+| GET | `/claudecode/v1/models` | `models` | ❌ | 模型列表，本地处理 |
 
 ### 2.2 请求格式
 
